@@ -6,17 +6,34 @@
 //
 
 import SwiftUI
+import Charts
 
 struct ContentView: View {
-    var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+    let valores: [(String, Int, Color)] = [
+            ("Enero", 200, .blue),
+            ("Febrero", 400, .green),
+            ("Marzo", 150, .gray),
+            ("Abril", -50, .red)
+        ]
+        
+        var body: some View {
+            VStack{
+                Text("Ganancias del Mes")
+                Chart {
+                    ForEach(valores, id: \.0) { mes in
+                        BarMark(
+                            x: .value("Mes", mes.0),
+                            y: .value("Ganancias", mes.1)
+                        )
+                        .foregroundStyle(mes.2)
+                    }
+                }
+                .aspectRatio(1, contentMode: .fit)
+                .padding()
+            }
+            .padding()
         }
-        .padding()
-    }
+
 }
 
 #Preview {
