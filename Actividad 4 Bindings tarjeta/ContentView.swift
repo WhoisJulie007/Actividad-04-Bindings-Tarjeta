@@ -8,14 +8,21 @@
 import SwiftUI
 
 struct ContentView: View {
+    @State var bloqueada: Bool = false
+    
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hola ester")
+        VStack (){
+            HStack{
+                Spacer()
+                Toggle(isOn: $bloqueada){
+                    Text("Bloquear tarjetas")
+                }.frame(width: 200, height: 50)
+                    .padding(15)
+            }
+            
+            
         }
-        .padding()
+        
     }
 }
 
