@@ -16,6 +16,18 @@ struct tarjeta: View {
     let colortarjeta : Color
     @State var altura: CGFloat
     @State var efecto: CGFloat = 0
+    @Binding var selectedCard: Int
+    var index : Int
+    
+    func starFill()-> String{
+        var imagen: String
+        if index == selectedCard{
+            imagen = "star.fill"
+        } else{
+            imagen = "star"
+        }
+        return imagen
+    }
     
     var body: some View {
         VStack(alignment: .leading){
@@ -44,20 +56,12 @@ struct tarjeta: View {
             Spacer()
             HStack{
                 Button(action : {
-                    withAnimation(){
-                        if efecto == 0{
-                            efecto = 180
-                            altura = 150
-                        }else{
-                            efecto = 0
-                            altura = 220
-                        }
+                    selectedCard = index
                     }
                     
                     
-                }){
-                    Image(systemName: "lock")
-                    Text("Bloquear")
+                ){
+                    Image(systemName: starFill())
                 }
                 Spacer()
                 if logo == "String"{
@@ -69,15 +73,11 @@ struct tarjeta: View {
             
             
         }
-        .padding(.leading)
-        .foregroundColor(Color.white)
-        .frame(width: 390, height: altura)
-        .background(colortarjeta)
-        .cornerRadius(20)
-        .rotation3DEffect(.degrees(efecto), axis: (x: 0, y: 1, z: 0))
-    }
+        .modifier(tarjetaViewModifier(altura: altura, colortarjeta: colortarjeta, efecto: $efecto))
+        
+}
 }
 
 #Preview {
-    tarjeta(banco: "Mercado Pago", fotobanco: "mercadopago", numero: "1234 5678 9012", nombre: "Julia Maydeli Castan Pacheco", logo: "String",colortarjeta: Color.blue, altura: 220, efecto: 0)
+    tarjeta(banco: "Mercado Pago", fotobanco: "mercadopago", numero: "1234 5678 9012", nombre: "Julia Maydeli Castan Pacheco", logo: "String",colortarjeta: Color.blue, altura: 220, selectedCard: .constant(0), index: -1)
 }

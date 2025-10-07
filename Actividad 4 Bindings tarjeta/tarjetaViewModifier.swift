@@ -10,7 +10,7 @@ import SwiftUI
 struct tarjetaViewModifier: ViewModifier {
     @State var altura: CGFloat
     let colortarjeta : Color
-    @State var efecto: CGFloat = 0
+    @Binding var efecto: CGFloat 
 
     func body(content: Content) -> some View {
         content
