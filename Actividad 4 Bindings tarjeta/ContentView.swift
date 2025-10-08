@@ -6,24 +6,34 @@
 //
 
 import SwiftUI
+import Charts
 
 struct ContentView: View {
-    @State var bloqueada: Bool = false
-    
-    var body: some View {
-        VStack (){
-            HStack{
-                Spacer()
-                Toggle(isOn: $bloqueada){
-                    Text("Bloquear tarjetas")
-                }.frame(width: 200, height: 50)
-                    .padding(15)
-            }
-            
-            
-        }
+    let valores: [(String, Int, Color)] = [
+            ("Enero", 200, .blue),
+            ("Febrero", 400, .green),
+            ("Marzo", 150, .gray),
+            ("Abril", -50, .red)
+        ]
         
-    }
+        var body: some View {
+            VStack{
+                Text("Ganancias del Mes")
+                Chart {
+                    ForEach(valores, id: \.0) { mes in
+                        BarMark(
+                            x: .value("Mes", mes.0),
+                            y: .value("Ganancias", mes.1)
+                        )
+                        .foregroundStyle(mes.2)
+                    }
+                }
+                .aspectRatio(1, contentMode: .fit)
+                .padding()
+            }
+            .padding()
+        }
+
 }
 
 #Preview {
