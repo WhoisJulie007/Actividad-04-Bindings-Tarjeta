@@ -11,7 +11,7 @@ struct tarjetas: View {
     @State var bloquear: Bool = false
     @State var cardSeleccionada: Int = -1
     
-    
+    //Hola soy ester
     
     var body: some View {
         ScrollView(){
