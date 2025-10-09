@@ -18,6 +18,8 @@ struct tarjeta: View {
     @State var efecto: CGFloat = 0
     @Binding var selectedCard: Int
     var index : Int
+    @State var showAlert: Bool =  false
+
     
     func starFill()-> String{
         var imagen: String
@@ -57,12 +59,18 @@ struct tarjeta: View {
             HStack{
                 Button(action : {
                     selectedCard = index
+                    showAlert = true
                     }
                     
                     
-                ){
+                    
+                )
+                {
                     Image(systemName: starFill())
                 }
+                .alert("Has seleccionado la tarjeta del banco \(banco) como metodo preferido de pago exitosamente", isPresented: $showAlert) {
+                            Button("OK", role: .cancel) { }
+                        }
                 Spacer()
                 if logo == "String"{
                     visa()
@@ -74,10 +82,14 @@ struct tarjeta: View {
             
         }
         .modifier(tarjetaViewModifier(altura: altura, colortarjeta: colortarjeta, efecto: $efecto))
+        .gesture(TapGesture().onEnded{ _ in
+                           self.showAlert.toggle()
+                   })
+                   
         
 }
 }
 
 #Preview {
-    tarjeta(banco: "Mercado Pago", fotobanco: "mercadopago", numero: "1234 5678 9012", nombre: "Julia Maydeli Castan Pacheco", logo: "String",colortarjeta: Color.blue, altura: 220, selectedCard: .constant(0), index: -1)
+    tarjeta(banco: "Mercado Pago", fotobanco: "mercadopago", numero: "1234 5678 9012", nombre: "Julia Maydeli Castan Pacheco", logo: "String",colortarjeta: Color.blue, altura: 220, selectedCard: .constant(1), index: 1)
 }
